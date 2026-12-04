@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Ingredient Management</h2>
+<p>Manage your ingredient inventory and keep track of changing food costs.</p>
+
+<!-- Add Ingredient Form -->
+<div class="card">
+    <h3>Add New Ingredient</h3>
+
+    <form action="{{ url_for('add_ingredient_route') }}" method="POST">
+
+        <div class="form-group">
+            <label for="name">Ingredient Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Example: Pepperoni"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="unit_of_measure">Unit of Measure</label>
+            <input
+                type="text"
+                id="unit_of_measure"
+                name="unit_of_measure"
+                placeholder="Example: oz"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="unit_cost">Cost Per Unit ($)</label>
+            <input
+                type="number"
+                id="unit_cost"
+                name="unit_cost"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="supplier">Supplier (Optional)</label>
+            <input
+                type="text"
+                id="supplier"
+                name="supplier"
+                placeholder="Example: Restaurant Supply Co."
+            >
+        </div>
+
+        <button type="submit">Add Ingredient</button>
+    </form>
+</div>
+
+<!-- Current Ingredients -->
+<div class="card">
+    <h3>Current Ingredients</h3>
+
+    {% if ingredients %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Unit</th>
+                    <th>Cost Per Unit</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ingredient in ingredients %}
+                <tr>
+                    <td>
+                        <form
+                            id="update-{{ ingredient.ingredient_id }}"
+                            action="{{ url_for('update_ingredient_route', ingredient_id=ingredient.ingredient_id) }}"
+                            method="POST"
+                        ></form>
+
+                        <input
+                            type="text"
+                            name="name"
+                            value="{{ ingredient.name }}"
+                            form="update-{{ ingredient.ingredient_id }}"
+                            required
+                        >
+                    </td>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="unit_of_measure"
+                            value="{{ ingredient.unit_of_measure }}"
+                            form="update-{{ ingredient.ingredient_id }}"
+                            required
+                        >
+                    </td>
+
+                    <td>
+                        <input
+                            type="number"
+                            name="unit_cost"
+                            value="{{ ingredient.unit_cost }}"
+                            min="0"
+                            step="0.01"
+                            form="update-{{ ingredient.ingredient_id }}"
+                            required
+                        >
+                    </td>
+
+                    <td>
+                        <button
+                            type="submit"
+                            form="update-{{ ingredient.ingredient_id }}"
+                        >
+                            Save Changes
+                        </button>
+
+                        <form
+                            action="{{ url_for('delete_ingredient_route', ingredient_id=ingredient.ingredient_id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this ingredient?');"
+                        >
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p>No ingredients have been added yet.</p>
+
+    {% endif %}
+</div>
+
+{% endblock %}

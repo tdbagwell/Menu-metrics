@@ -1,0 +1,54 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MenuMetrics{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <a href="{{ url_for('home') }}" class="brand">
+                MenuMetrics
+            </a>
+
+            <nav class="main-nav">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('ingredients') }}">Ingredients</a>
+                <a href="{{ url_for('menu') }}">Menu Items</a>
+                <a href="{{ url_for('recipes') }}">Recipes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <p>MenuMetrics &copy; 2026 | Restaurant Food Cost Analyzer</p>
+    </footer>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

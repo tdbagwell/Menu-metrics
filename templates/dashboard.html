@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | MenuMetrics{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Restaurant Dashboard</h1>
+    <p>Monitor your restaurant's menu costs and profitability.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>Total Menu Items</h3>
+        <p class="dashboard-number">{{ total_menu_items }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Ingredients</h3>
+        <p class="dashboard-number">{{ total_ingredients }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Average Food Cost</h3>
+        <p class="dashboard-number">
+            {% if average_food_cost is not none %}
+                {{ "%.2f"|format(average_food_cost) }}%
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>Highest Gross Profit</h3>
+
+        {% if highest_profit %}
+            <h2>{{ highest_profit.name }}</h2>
+            <p class="dashboard-number">
+                ${{ "%.2f"|format(highest_profit.gross_profit) }}
+            </p>
+        {% else %}
+            <p>No completed recipes available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Lowest Gross Profit</h3>
+
+        {% if lowest_profit %}
+            <h2>{{ lowest_profit.name }}</h2>
+            <p class="dashboard-number">
+                ${{ "%.2f"|format(lowest_profit.gross_profit) }}
+            </p>
+        {% else %}
+            <p>No completed recipes available.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Menu Profitability Breakdown</h2>
+
+    {% if profitability %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Menu Item</th>
+                    <th>Selling Price</th>
+                    <th>Recipe Cost</th>
+                    <th>Food Cost %</th>
+                    <th>Gross Profit</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in profitability %}
+                <tr>
+                    <td>{{ item.name }}</td>
+
+                    <td>${{ "%.2f"|format(item.selling_price) }}</td>
+
+                    <td>${{ "%.2f"|format(item.total_recipe_cost) }}</td>
+
+                    <td>
+                        {% if item.ingredient_count > 0 and item.food_cost_percentage is not none %}
+                            {{ "%.2f"|format(item.food_cost_percentage) }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>${{ "%.2f"|format(item.gross_profit) }}</td>
+
+                    <td>
+                        {% if item.ingredient_count > 0 %}
+                            Complete
+                        {% else %}
+                            Incomplete Recipe
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p>No menu items have been created yet.</p>
+
+    {% endif %}
+</div>
+
+{% endblock %}
