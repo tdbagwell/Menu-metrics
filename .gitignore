@@ -1,18 +1,23 @@
-# Python virtual environment
+
+# Python environments
 .venv/
 venv/
 
 # Environment variables and secrets
 .env
 
-# Python cache
+# Python cache files
 __pycache__/
 *.py[cod]
 
-# SQLite database
+# Local databases
 *.db
 *.sqlite
 *.sqlite3
 
-# VS Code workspace settings
+# VS Code settings
 .vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
