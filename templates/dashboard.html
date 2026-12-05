@@ -64,6 +64,21 @@
 
 </div>
 
+<!-- Interactive Profitability Chart -->
+<div class="card">
+    <h2>Gross Profit Comparison</h2>
+    <p>Compare gross profit across completed menu items.</p>
+
+    <div id="profitability-chart" class="profitability-chart">
+        <p>Loading profitability data...</p>
+    </div>
+</div>
+
+<!-- Pass Flask profitability data to JavaScript -->
+<script id="profitability-data" type="application/json">
+    {{ profitability | tojson }}
+</script>
+
 <div class="card">
     <h2>Menu Profitability Breakdown</h2>
 
@@ -94,6 +109,21 @@
                     <td>
                         {% if item.ingredient_count > 0 and item.food_cost_percentage is not none %}
                             {{ "%.2f"|format(item.food_cost_percentage) }}%
+
+                            {% if item.food_cost_percentage < 25 %}
+                                <span class="status-indicator status-excellent">
+                                    Excellent
+                                </span>
+                            {% elif item.food_cost_percentage <= 35 %}
+                                <span class="status-indicator status-good">
+                                    Good
+                                </span>
+                            {% else %}
+                                <span class="status-indicator status-attention">
+                                    Needs Attention
+                                </span>
+                            {% endif %}
+
                         {% else %}
                             N/A
                         {% endif %}
@@ -121,4 +151,11 @@
     {% endif %}
 </div>
 
+{% endblock %}
+
+{% block scripts %}
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+    defer
+></script>
 {% endblock %}

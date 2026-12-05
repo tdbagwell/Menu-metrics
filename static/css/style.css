@@ -228,3 +228,127 @@ th {
         grid-template-columns: 1fr;
     }
 }
+
+/* Dashboard Profitability Chart */
+
+.profitability-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.profitability-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 180px) 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.profitability-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.profitability-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.profitability-bar {
+    height: 24px;
+    min-width: 2px;
+    background-color: #287a61;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.profitability-bar.negative-profit {
+    background-color: #c24141;
+}
+
+.profitability-value {
+    font-weight: 600;
+    white-space: nowrap;
+    color: #183b35;
+}
+
+@media (max-width: 650px) {
+    .profitability-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
+
+
+/* Food Cost Status Indicators */
+
+.status-indicator {
+    display: inline-block;
+    padding: 4px 9px;
+    margin-left: 6px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-excellent {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-good {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-attention {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* AI Menu Analyst */
+
+.ai-analyst-intro {
+    margin-bottom: 24px;
+}
+
+.ai-analysis-content {
+    line-height: 1.75;
+    color: #334155;
+}
+
+.ai-analysis-content h2 {
+    margin-top: 28px;
+    color: #183b35;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.ai-analysis-content h3 {
+    margin-top: 22px;
+    color: #287a61;
+}
+
+.ai-analysis-content ul {
+    padding-left: 24px;
+    margin: 12px 0;
+}
+
+.ai-analysis-content li {
+    margin-bottom: 8px;
+}
+
+.ai-analysis-content strong {
+    color: #183b35;
+}
+
+.ai-analysis-content blockquote {
+    border-left: 4px solid #287a61;
+    padding-left: 16px;
+    margin-left: 0;
+    color: #64748b;
+}

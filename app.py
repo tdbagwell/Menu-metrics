@@ -17,6 +17,9 @@ from business import (
     delete_recipe_ingredient,
     get_menu_profitability
 )
+from ai_analyst import generate_menu_analysis
+import markdown
+import bleach
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -304,6 +307,52 @@ def delete_recipe_ingredient_route():
 
     return redirect(
         url_for("recipes", menu_item_id=menu_item_id)
+    )
+
+@app.route("/ai-analyst", methods=["GET", "POST"])
+def ai_analyst():
+    analysis = None
+
+    if request.method == "POST":
+        try:
+            analysis = generate_menu_analysis()
+
+        except ValueError as error:
+            flash(str(error), "error")
+
+        except Exception:
+            app.logger.exception("AI Menu Analyst request failed.")
+            flash(
+                "The AI analysis could not be completed. "
+                "Check your API configuration and try again.",
+                "error"
+            )
+
+    formatted_analysis = None
+
+    if analysis:
+        html_analysis = markdown.markdown(
+            analysis,
+            extensions=["extra", "nl2br"]
+        )
+
+        allowed_tags = [
+            "p", "br", "strong", "em",
+            "ul", "ol", "li",
+            "h2", "h3", "h4",
+            "blockquote", "code", "pre", "hr"
+        ]
+
+        formatted_analysis = bleach.clean(
+            html_analysis,
+            tags=allowed_tags,
+            attributes={},
+            strip=True
+        )
+
+    return render_template(
+        "ai_analyst.html",
+        analysis=formatted_analysis
     )
 
 if __name__ == "__main__":

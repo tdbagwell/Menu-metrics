@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}AI Menu Analyst | MenuMetrics{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>AI Menu Analyst</h1>
+    <p>
+        Get AI-powered insights into your restaurant's menu costs,
+        pricing, and profitability.
+    </p>
+</div>
+
+<div class="card ai-analyst-intro">
+    <h2>Your Restaurant Profitability Consultant</h2>
+
+    <p>
+        MenuMetrics will analyze your current menu items, recipe costs,
+        food cost percentages, and ingredient prices to identify
+        opportunities to improve profitability.
+    </p>
+
+    <form method="POST" action="{{ url_for('ai_analyst') }}">
+        <button type="submit" class="btn btn-primary">
+            Generate Menu Analysis
+        </button>
+    </form>
+</div>
+
+{% if analysis %}
+
+<div class="card ai-analysis-results">
+    <h2>Profitability Analysis</h2>
+
+    <div class="ai-analysis-content">
+        {{ analysis | safe }}
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}
